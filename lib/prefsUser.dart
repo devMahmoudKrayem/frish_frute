@@ -7,7 +7,6 @@ class PrefsUser {
   static const String passwordKey = 'password';
   static const String isLoggedInKey = 'isLoggedIn';
 
-  // SIGN UP
   static Future<void> signUp({
     required String firstName,
     required String lastName,
@@ -23,7 +22,6 @@ class PrefsUser {
     await prefs.setBool(isLoggedInKey, false);
   }
 
-  // LOGIN
   static Future<bool> login({
     required String email,
     required String password,
@@ -43,19 +41,16 @@ class PrefsUser {
     return isValid;
   }
 
-  // LOGOUT
   static Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(isLoggedInKey, false);
   }
 
-  // CHECK LOGIN STATUS
   static Future<bool> isLoggedIn() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(isLoggedInKey) ?? false;
   }
 
-  // GET USER DATA
   static Future<Map<String, String>> getUser() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -67,7 +62,6 @@ class PrefsUser {
     };
   }
 
-  // UPDATE USER
   static Future<void> updateUser({
     required String firstName,
     required String lastName,
@@ -82,7 +76,6 @@ class PrefsUser {
     await prefs.setString(passwordKey, password);
   }
 
-  // DELETE ACCOUNT
   static Future<void> deleteAccount() async {
     final prefs = await SharedPreferences.getInstance();
 
